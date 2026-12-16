@@ -36,6 +36,7 @@ jobs:
     name: Update Files and Create Pull Request
     if: github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && inputs.version != 'unstable')
     runs-on: ubuntu-latest
+    environment: publish
     concurrency:
       group: valkey-bundle-updates
       cancel-in-progress: false

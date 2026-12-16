@@ -3,11 +3,6 @@ name: Update ECR Public Description
 on:
   workflow_dispatch:
   workflow_call:
-    secrets:
-      AWS_ROLE_TO_ASSUME:
-        required: true
-      ECR_REPOSITORY_NAME:
-        required: true
 
 permissions:
   id-token: write
@@ -17,6 +12,7 @@ jobs:
   update-ecr-catalog:
     runs-on: ubuntu-latest
     name: Update ECR Public Catalog Data
+    environment: publish
     
     steps:
     - name: Checkout Valkey Bundle Repository
